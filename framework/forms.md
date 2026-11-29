@@ -132,6 +132,8 @@ The built-in registration includes:
 - Lookups: `posts_lookup`, `users_lookup`; the base `lookup` type is also registered but hidden from the visual builder.
 - Repeating data: `repeater`.
 
+Password inputs include an inline visibility toggle. They are masked by default and remain masked if JavaScript is unavailable.
+
 The builder shows registered types whose `useInFormBuilder()` returns true. Its palette can therefore differ from the full registered set.
 
 Common field properties include `name`, `label`, `description`, `default`, `required`, `readonly`, `disabled`, `placeholder`, `attributes` and `classes`. Support for individual properties depends on the type. The persisted default property is `defaultValue`; construction also accepts `default`.

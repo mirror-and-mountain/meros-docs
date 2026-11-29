@@ -8,6 +8,7 @@ A Salesforce-focused CRM package for the Meros framework.
 
 - [Scope](#scope)
 - [Salesforce readiness](#salesforce-readiness)
+- [Salesforce lookup field](#salesforce-lookup-field)
 - [Salesforce record writes](#salesforce-record-writes)
 - [Salesforce flow invocation](#salesforce-flow-invocation)
 - [Action Types](#action-types)
@@ -30,6 +31,14 @@ API requests also enforce this check when using the Salesforce facade directly.
 The former `checkEnabled` argument to `get()` and `first()` is no longer supported;
 disabled integrations cannot make Salesforce requests. Readiness does not verify
 the connection with Salesforce.
+
+## Salesforce lookup field
+
+The `lookup_salesforce` field searches a configured queryable object using its
+**Search Field** (default `Name`), and stores the record's `Id`. Configure the
+object in Salesforce's **Queryable Objects** settings and include the search
+field in its allowed fields. Searches use the current environment and require
+an enabled, connected integration; optional filters further restrict results.
 
 ## Salesforce record writes
 

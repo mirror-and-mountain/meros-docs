@@ -275,6 +275,32 @@ if ($crm->ready()) {
 The `Account` example also requires `Account` in Queryable Objects. A selected
 ID is honored by both `get()` and `first()`.
 
+### Integration-backed lookup fields
+
+An integration can implement `ResolvesLookupOptions` using `records()` and
+`find()` from `QueriesExternalRecords`. A lookup field selects it by registered
+identifier, without a provider-specific facade:
+
+```php
+use MM\Meros\App\Components\Fields\Lookup;
+
+class ContactLookup extends Lookup {
+    protected string $object = 'Contact';
+    protected string $labelledBy = 'Name';
+
+    protected function configure(): void {
+        $this->integration('salesforce');
+        $this->key('Id');
+    }
+}
+```
+
+`records()` returns an `ExternalQuery`; searching applies the lookup's filters,
+search condition and limit, and expects a collection of records or `null` on
+failure. `find()` resolves selected default values. The object and label/key
+fields must be available to the integration. A failed search raises an error
+rather than presenting an empty result as success.
+
 ## Package-specific guides
 
 - [Salesforce readiness and operations](../packages/meros-crm/README.md)
