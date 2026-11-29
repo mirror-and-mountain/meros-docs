@@ -24,7 +24,8 @@ if ($integration->ready('marketing')) {
 }
 ```
 
-`connect()` accepts a registered identifier, an integration class, or a unique
+The facade resolves the `MM\Meros\Registers\Integrations` register. `connect()`
+accepts a registered identifier, an integration class, or a unique
 snake-case class name. It returns the integration even when it is not ready and
 throws an `InvalidArgumentException` for unknown or ambiguous names. Readiness
 checks the enabled setting and integration-specific prerequisites in the current
