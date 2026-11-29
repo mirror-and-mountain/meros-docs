@@ -57,7 +57,8 @@ response or `false` on failure. Neither operation performs a follow-up GET.
 Creation must not have a record ID selected; updates cannot target a `where()` query
 instead of an ID. These methods require an enabled, connected integration and an
 object in **Queryable Objects**; metadata query selectors cannot be used for writes.
-Rejected dynamic object lookups clear the previous target.
+Each selection is an independent query; unknown dynamic object selectors throw
+`BadMethodCallException`.
 
 Data must be a field-name-keyed array, not a bulk record list. Field API names and
 values are sent unchanged, including explicit nulls, false and zero. Empty arrays
